@@ -73,10 +73,6 @@ const sidebars = {
             },
             {
               type: 'doc',
-              id: 'technical-faqs/tech-faq-cawg',
-            },
-            {
-              type: 'doc',
               id: 'manifest/reading/legacy-manifests',
             },
             {
@@ -181,6 +177,10 @@ const sidebars = {
           type: 'doc',
           id: 'technical-faqs/tech-faq-certificates',
           label: 'Signing certificate FAQs',
+        },
+        {
+          type: 'doc',
+          id: 'technical-faqs/tech-faq-cawg',
         },
       ],
     },

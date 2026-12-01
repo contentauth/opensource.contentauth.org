@@ -3,13 +3,20 @@ hide_table_of_contents: true
 ---
 
 import TOCInline from '@theme/TOCInline';
-import DiscordFaqs from '../partials/_discord-faqs.md';
+import DiscordFaqNote from '../partials/_discord-faq-note.md';
+import DiscordFaqList from '../partials/_discord-faq-list.md';
 
 # C2PA conformance FAQs
 
+<DiscordFaqList/>
+
 <TOCInline toc={toc} />
 
-<DiscordFaqs/>
+<div style={{width: '600px'}}>
+
+<DiscordFaqNote/>
+
+</div>
 
 ### How do I start the conformance process?
 

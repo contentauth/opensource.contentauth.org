@@ -5,13 +5,20 @@ hide_table_of_contents: true
 import TOCInline from '@theme/TOCInline';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import DiscordFaqs from '../partials/_discord-faqs.md';
+import DiscordFaqNote from '../partials/_discord-faq-note.md';
+import DiscordFaqList from '../partials/_discord-faq-list.md';
 
 # Claim-signing certificate FAQs
 
+<DiscordFaqList/>
+
 <TOCInline toc={toc} />
 
-<DiscordFaqs/>
+<div style={{width: '600px'}}>
+
+<DiscordFaqNote/>
+
+</div>
 
 ### Is a C2PA claim-signing certificate the same as a creator identity certificate?
 
