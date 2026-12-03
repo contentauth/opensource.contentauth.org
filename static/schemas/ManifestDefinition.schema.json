@@ -53,7 +53,7 @@
     "instance_id": {
       "description": "Instance ID from `xmpMM:InstanceID` in XMP metadata.",
       "type": "string",
-      "default": "xmp.iid:3ae9c25d-935b-4ec6-8a55-a190a603db7f"
+      "default": "xmp.iid:e426237d-a2ff-413c-a54f-9c0d9d583843"
     },
     "thumbnail": {
       "description": "An optional ResourceRef to a thumbnail image that represents the asset that was signed.\nMust be available when the manifest is signed.",
