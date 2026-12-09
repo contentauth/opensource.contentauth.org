@@ -77,6 +77,29 @@ async function resolveMarkdownLinks({ repo, path, branch = 'main' }, content) {
   return content;
 }
 
+function postprocessChangelog({ path }, content) {
+  if (!path.endsWith('CHANGELOG.md')) {
+    return content;
+  }
+
+  const escapeGenericTypes = (text) =>
+    text.replace(
+      /\b([A-Za-z_$][\w$:]*)<([A-Za-z_$][\w$ ,:]*)>/g,
+      '$1&lt;$2&gt;',
+    );
+  const codeSpans = /(`+)[\s\S]*?\1/g;
+  let processed = '';
+  let offset = 0;
+
+  for (const match of content.matchAll(codeSpans)) {
+    processed += escapeGenericTypes(content.slice(offset, match.index));
+    processed += match[0];
+    offset = match.index + match[0].length;
+  }
+
+  return processed + escapeGenericTypes(content.slice(offset));
+}
+
 async function download(sources = readmes) {
   for (const source of sources) {
     const { repo, path, dest, branch = 'main' } = source;
@@ -93,7 +116,8 @@ async function download(sources = readmes) {
     }
     const markdown = await res.text();
     const resolvedMarkdown = await resolveMarkdownLinks(source, markdown);
-    await writeFile(dest, resolvedMarkdown, { encoding: 'utf-8', flag: 'w+' });
+    const processedMarkdown = postprocessChangelog(source, resolvedMarkdown);
+    await writeFile(dest, processedMarkdown, { encoding: 'utf-8', flag: 'w+' });
     console.log('Saved %s to %s', src, dest);
   }
 }
@@ -105,4 +129,9 @@ if (require.main === module) {
   });
 }
 
-module.exports = { download, readmes, resolveMarkdownLinks };
+module.exports = {
+  download,
+  readmes,
+  resolveMarkdownLinks,
+  postprocessChangelog,
+};

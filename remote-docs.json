@@ -177,11 +177,12 @@
     },
     {
       "repo": "contentauth/c2pa-rs",
-      "path": "docs/release-notes.md",
-      "dest": "docs/sdk-repos/c2pa-rs/docs/release-notes.md",
+      "path": "CHANGELOG.md",
+      "dest": "docs/sdk-repos/c2pa-rs/docs/CHANGELOG.md",
+      "branch": "stable",
       "sidebar": {
         "category": "c2pa-rs",
-        "label": "Release notes (Rust)",
+        "label": "Change log",
         "order": 11
       }
     },
@@ -418,6 +419,11 @@
     },
     {
       "repo": "contentauth/c2pa-js",
+      "path": "packages/c2pa-web/CHANGELOG.md",
+      "dest": "docs/sdk-repos/c2pa-js/packages/c2pa-web/CHANGELOG.md"
+    },
+    {
+      "repo": "contentauth/c2pa-js",
       "path": "packages/c2pa-types/README.md",
       "dest": "docs/sdk-repos/c2pa-js/packages/c2pa-types/README.md",
       "sidebar": { "category": "c2pa-js", "label": "c2pa-types", "order": 3 }
@@ -444,6 +450,11 @@
       "repo": "contentauth/c2pa-js",
       "path": "packages/c2pa-node/README.md",
       "dest": "docs/sdk-repos/c2pa-js/packages/c2pa-node/README.md"
+    },
+    {
+      "repo": "contentauth/c2pa-js",
+      "path": "packages/c2pa-node/CHANGELOG.md",
+      "dest": "docs/sdk-repos/c2pa-js/packages/c2pa-node/CHANGELOG.md"
     },
     {
       "repo": "contentauth/c2pa-rs",
