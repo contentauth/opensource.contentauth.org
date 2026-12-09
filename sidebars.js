@@ -336,7 +336,7 @@ const sidebars = {
         },
         {
           type: 'doc',
-          label: 'c2pa-web change log',
+          label: 'Change log',
           id: 'sdk-repos/c2pa-js/packages/c2pa-web/CHANGELOG',
         },
         {
