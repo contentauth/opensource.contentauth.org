@@ -1,6 +1,9 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { resolveMarkdownLinks } = require('./fetch-readme');
+const {
+  postprocessChangelog,
+  resolveMarkdownLinks,
+} = require('./fetch-readme');
 
 const source = { repo: 'adobe/trustmark', path: 'rust/README.md' };
 const base = 'https://github.com/adobe/trustmark/blob/main/';
@@ -99,4 +102,21 @@ test('rewriting is idempotent', async () => {
   const input = '[release](RELEASING.md)';
   const rewritten = await resolveMarkdownLinks(source, input);
   assert.equal(await resolveMarkdownLinks(source, rewritten), rewritten);
+});
+
+test('escapes TypeScript generics in fetched changelogs for MDX', () => {
+  const changelog = {
+    path: 'packages/c2pa-web/CHANGELOG.md',
+  };
+  const input =
+    'Narrowed resourceToBytes type to Uint8Array<ArrayBuffer>\n' +
+    'Lazy-load stores from shared Arc<Store>\n' +
+    'Preserve inline `HashMap<PathBuf, UriHashedDataMap>` notation';
+  assert.equal(
+    postprocessChangelog(changelog, input),
+    'Narrowed resourceToBytes type to Uint8Array&lt;ArrayBuffer&gt;\n' +
+      'Lazy-load stores from shared Arc&lt;Store&gt;\n' +
+      'Preserve inline `HashMap<PathBuf, UriHashedDataMap>` notation',
+  );
+  assert.equal(postprocessChangelog({ path: 'README.md' }, input), input);
 });

@@ -326,9 +326,60 @@ const sidebars = {
       items: [
         {
           type: 'doc',
-          id: 'sdk-repos/c2pa-js/packages/c2pa-web/README',
           label: 'c2pa-web',
+          id: 'sdk-repos/c2pa-js/packages/c2pa-web/README',
         },
+        {
+          type: 'doc',
+          label: 'Supported media formats',
+          id: 'sdk-repos/c2pa-js/supported-formats',
+        },
+        {
+          type: 'doc',
+          label: 'Change log',
+          id: 'sdk-repos/c2pa-js/packages/c2pa-web/CHANGELOG',
+        },
+        {
+          type: 'link',
+          label: 'API documentation',
+          href: 'https://contentauth.github.io/c2pa-js/web/',
+        },
+        {
+          type: 'link',
+          label: 'GitHub',
+          href: 'https://github.com/contentauth/c2pa-js/tree/main/packages/c2pa-web',
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Node.js library',
+      link: { type: 'doc', id: 'sdk-repos/c2pa-js/packages/c2pa-node/README' },
+      collapsed: true,
+      items: [
+        {
+          type: 'doc',
+          label: 'Change log',
+          id: 'sdk-repos/c2pa-js/packages/c2pa-node/CHANGELOG',
+        },
+        {
+          type: 'link',
+          label: 'API documentation',
+          href: 'https://contentauth.github.io/c2pa-js/node/',
+        },
+        {
+          type: 'link',
+          label: 'GitHub',
+          href: 'https://github.com/contentauth/c2pa-js/tree/main/packages/c2pa-node',
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Shared JavaScript libraries',
+      link: { type: 'doc', id: 'shared-js-libs' },
+      collapsed: true,
+      items: [
         {
           type: 'doc',
           id: 'sdk-repos/c2pa-js/packages/c2pa-types/README',
@@ -343,39 +394,6 @@ const sidebars = {
           type: 'doc',
           id: 'sdk-repos/c2pa-js/packages/c2pa-utilities/README',
           label: 'c2pa-utilities',
-        },
-        {
-          type: 'doc',
-          id: 'sdk-repos/c2pa-js/supported-formats',
-          label: 'Supported media formats',
-        },
-        {
-          type: 'link',
-          label: 'API documentation',
-          href: 'https://contentauth.github.io/c2pa-js/web/',
-        },
-        {
-          type: 'link',
-          label: 'GitHub',
-          href: 'https://github.com/contentauth/c2pa-js',
-        },
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Node.js library',
-      link: { type: 'doc', id: 'sdk-repos/c2pa-js/packages/c2pa-node/README' },
-      collapsed: true,
-      items: [
-        {
-          type: 'link',
-          label: 'API documentation',
-          href: 'https://contentauth.github.io/c2pa-js/node/',
-        },
-        {
-          type: 'link',
-          label: 'GitHub',
-          href: 'https://github.com/contentauth/c2pa-js/tree/main/packages/c2pa-node',
         },
       ],
     },
