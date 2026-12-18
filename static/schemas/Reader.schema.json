@@ -108,7 +108,7 @@
         "instance_id": {
           "description": "Instance ID from `xmpMM:InstanceID` in XMP metadata.",
           "type": "string",
-          "default": "xmp.iid:ea5c5f42-fc13-4115-8088-2a126db98974"
+          "default": "xmp.iid:ff6a5727-6ff0-4441-8845-a49d20ee2d5f"
         },
         "thumbnail": {
           "anyOf": [
