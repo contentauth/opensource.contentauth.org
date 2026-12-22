@@ -127,7 +127,7 @@
   },
   "$defs": {
     "Trust": {
-      "description": "Settings to configure the trust list.",
+      "description": "Settings to configure the trust list.\n\nThe deprecated PEM keys `trust_anchors` and `user_anchors` are accepted with a warning.\nEach replaces the manifest entries in `anchors` whose `trust_uri` is `system_anchors` or\n`user_anchors` respectively; `null` removes them. Any other unknown key is an error.",
       "type": "object",
       "properties": {
         "anchors": {
